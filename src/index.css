@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================================================
+     Freshora — Deep Forest Green & Fresh Lime Tokens (Tailwind v4)
+     Edit values here to retheme every page & component.
+     ========================================================= */
+
+  /* Brand & Accent Greens */
+  --color-brand-primary: #146354;
+  --color-brand-primary-hover: #0E4D41;
+  --color-brand-deep: #0A463B;
+  --color-brand-deep-soft: #135B4D;
+  --color-brand-accent: #B4E96C;
+  --color-brand-accent-hover: #A1DC54;
+  --color-brand-accent-soft: #EEF9DE;
+
+  /* Supporting Soft Surfaces (neutral & fresh botanical tints) */
+  --color-pastel-lavender: #E8F3EE;
+  --color-pastel-lavender-strong: #CBE4DA;
+  --color-pastel-peach: #F2F8E4;
+  --color-pastel-blush: #FDEEEF;
+  --color-pastel-butter: #FBF6E2;
+  --color-pastel-sage: #E5F3EC;
+  --color-pastel-sky: #EAF3F5;
+
+  /* Neutrals */
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #F7F9F8;
+  --color-surface-muted: #F3F5F4;
+  --color-border-soft: #E3EAE7;
+  --color-border-strong: #C9D8D2;
+
+  /* Typography Ink */
+  --color-ink: #0F2B25;
+  --color-ink-secondary: #435B55;
+  --color-ink-muted: #70857F;
+  --color-ink-inverse: #FFFFFF;
+  --color-ink-inverse-muted: #C8DDD7;
+
+  /* Semantic & Badges */
+  --color-badge-hot: #E04F5F;
+  --color-badge-sale: #E68A3E;
+  --color-badge-new: #2F9E66;
+  --color-badge-deal: #1F7A63;
+  --color-rating: #F4B942;
+  --color-success: #2A9D6F;
+  --color-danger: #DC4C5E;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Shadows */
+  --shadow-card: 0 4px 18px -4px rgba(10, 70, 59, 0.08);
+  --shadow-card-hover: 0 12px 28px -6px rgba(10, 70, 59, 0.14);
+  --shadow-pill: 0 2px 10px -2px rgba(10, 70, 59, 0.08);
+}
+
+:root {
+  color-scheme: light;
+  --brand-primary: var(--color-brand-primary);
+  --brand-primary-hover: var(--color-brand-primary-hover);
+  --brand-deep: var(--color-brand-deep);
+  --brand-deep-soft: var(--color-brand-deep-soft);
+  --brand-accent: var(--color-brand-accent);
+  --brand-accent-hover: var(--color-brand-accent-hover);
+  --surface: var(--color-surface);
+  --surface-soft: var(--color-surface-soft);
+  --surface-muted: var(--color-surface-muted);
+  --border-soft: var(--color-border-soft);
+  --ink: var(--color-ink);
+  --ink-secondary: var(--color-ink-secondary);
+  --ink-muted: var(--color-ink-muted);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-accent);
+    color: var(--color-ink);
+  }
+}
+
+/* =========================================================
+   Custom Brand Scrollbar (Chrome/Edge/Safari + Firefox)
+   ========================================================= */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand-primary) var(--color-surface-soft);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-brand-primary) 0%,
+    var(--color-brand-deep) 100%
+  );
+  border-radius: 9999px;
+  border: 2px solid var(--color-surface-soft);
+  transition: background 0.25s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    var(--color-brand-accent) 0%,
+    var(--color-brand-primary) 100%
+  );
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-brand-deep);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-surface-soft);
+}
+
+/* Custom utility helpers */
+.card-leaf {
+  border-radius: 24px 6px 24px 6px;
+}
+
+.badge-leaf {
+  border-radius: 18px 0 16px 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hero-doodle-mask {
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.25));
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.25));
+}
+
+.slick-slide {
+  visibility: visible !important;
+}
+.slick-cloned {
+  visibility: visible !important;
+}
+.slick-track {
+  display: flex !important;
+}
+.slick-slide > div {
+  height: 100%;
+}
+
+/* Gentle toast entrance */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out forwards;
+}
+
+/* Signature 3-dot atmospheric loader animations */
+@keyframes loader-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.12);
+  }
+}
+@keyframes loader-spin-bounce {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+.loader-dot-1 {
+  animation: loader-bounce 1.05s ease-in-out infinite;
+}
+.loader-dot-2 {
+  animation: loader-spin-bounce 1.2s ease-in-out infinite 0.12s;
+}
+.loader-dot-3 {
+  animation: loader-bounce 1.05s ease-in-out infinite 0.24s;
+}
+
+/* Smooth accordion expand/collapse */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* =========================================================
+   Unique Button Hover Effects (themed with Mr Mart tokens)
+   ========================================================= */
+
+/* Effect 1: Liquid left-to-right sweep fill + rotating icon (GPU-smooth) */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 1;
+  transition: color 0.42s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s ease, box-shadow 0.28s ease;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: -15%;
+  width: 130%;
+  height: 150%;
+  border-radius: 0 50% 50% 0 / 0 50% 50% 0;
+  transform: translate3d(-105%, 0, 0);
+  will-change: transform;
+  z-index: -1;
+  transition: transform 0.58s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.58s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-sweep:hover::before {
+  transform: translate3d(0%, 0, 0);
+  border-radius: 0;
+}
+.btn-sweep-dark {
+  background-color: var(--color-brand-deep);
+  color: var(--color-ink-inverse);
+}
+.btn-sweep-dark::before {
+  background-color: var(--color-brand-accent);
+}
+.btn-sweep-dark:hover {
+  color: var(--color-ink);
+}
+.btn-sweep-lime {
+  background-color: var(--color-brand-accent);
+  color: var(--color-ink);
+}
+.btn-sweep-lime::before {
+  background-color: var(--color-surface);
+}
+.btn-sweep-lime:hover {
+  color: var(--color-brand-deep);
+}
+.btn-sweep-icon {
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
+}
+.btn-sweep:hover .btn-sweep-icon {
+  transform: rotate(90deg);
+}
+
+/* Effect 2: Silky rising curved-wave fill (GPU-smooth, 100% width coverage) */
+.btn-flood {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 1;
+  transition: color 0.42s cubic-bezier(0.4, 0, 0.2, 1), transform 0.28s ease, border-color 0.38s ease;
+}
+.btn-flood::after {
+  content: "";
+  position: absolute;
+  left: -15%;
+  top: 100%;
+  width: 130%;
+  height: 240%;
+  border-radius: 50% 50% 0 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  z-index: -1;
+  transition: transform 0.56s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.56s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-flood:hover::after {
+  transform: translate3d(0, -68%, 0);
+  border-radius: 18% 18% 0 0;
+}
+.btn-flood-dark {
+  background-color: var(--color-brand-deep);
+  color: var(--color-ink-inverse);
+}
+.btn-flood-dark::after {
+  background-color: var(--color-brand-primary);
+}
+.btn-flood-lime {
+  background-color: var(--color-brand-accent);
+  color: var(--color-ink);
+}
+.btn-flood-lime::after {
+  background-color: var(--color-brand-deep);
+}
+.btn-flood-lime:hover {
+  color: var(--color-ink-inverse);
+}
+.btn-flood-outline {
+  background-color: transparent;
+  color: var(--color-brand-deep);
+  border: 1.5px solid var(--color-brand-deep);
+}
+.btn-flood-outline::after {
+  background-color: var(--color-brand-deep);
+}
+.btn-flood-outline:hover {
+  color: var(--color-ink-inverse);
+}
+
+/* Floating produce subtle motion */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
